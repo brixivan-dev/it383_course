@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual env
+.venv/
+venv/
+
+# Django
+db.sqlite3
+*.log
+media/
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Migrations cache (keep migrations, but ignore pycache inside)
+**/migrations/__pycache__/

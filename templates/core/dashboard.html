@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>ERP Dashboard</title>
+</head>
+<body class="container mt-5">
+   <div class="container my-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="mb-0">Executive Dashboard</h2>
+      <div class="text-muted">Departmental Cost Center Overview</div>
+    </div>
+    <span class="badge bg-dark">Live Summary</span>
+  </div>
+
+  <div class="row g-3">
+
+    <!-- Cost by Department Card -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">Cost by Department</span>
+          <span class="badge bg-secondary">Total Asset Value</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Department</th>
+                <th class="text-end">Total Asset Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for dept in cost_by_department %}
+              <tr>
+                <td class="fw-semibold">{{ dept.name }}</td>
+                <td class="text-end">
+                  <span class="badge bg-primary px-3 py-2">
+                    ₱{{ dept.total_cost|default:0|floatformat:2 }}
+                  </span>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="2" class="text-muted text-center py-4">
+                  No department data yet.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Recent Assets Card -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">Recent Assets</span>
+          <span class="badge bg-light text-dark">Optimized Query</span>
+        </div>
+
+        <ul class="list-group list-group-flush">
+          {% for asset in recent_assets %}
+          <li class="list-group-item">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-semibold">{{ asset.name }}</div>
+                <div class="small text-muted">
+                  Assigned to:
+                  <span class="fw-semibold">
+                    {% if asset.assigned_to %}{{ asset.assigned_to.username }}{% else %}(Unassigned){% endif %}
+                  </span>
+
+                  {% if asset.assigned_to and asset.assigned_to.department %}
+                    <span class="badge bg-secondary ms-2">{{ asset.assigned_to.department.name }}</span>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="text-end">
+                <span class="badge bg-warning text-dark mb-1">
+                  Repair ₱{{ asset.repair_costs|default:0|floatformat:2 }}
+                </span>
+                <br>
+                <span class="badge bg-info text-dark">
+                  Cost ₱{{ asset.cost|default:0|floatformat:2 }}
+                </span>
+              </div>
+            </div>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted text-center py-4">
+            No recent assets yet.
+          </li>
+          {% endfor %}
+        </ul>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
